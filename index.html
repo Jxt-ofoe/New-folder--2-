@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .header {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+
+    .main-content {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 30px;
+        padding: 30px;
+    }
+
+    .form-section {
+        background: #f8fafc;
+        padding: 25px;
+        border-radius: 15px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .form-section h2 {
+        color: #2d3748;
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #4a5568;
+        font-weight: 500;
+    }
+
+    .form-group input, .form-group select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+        outline: none;
+        border-color: #4facfe;
+        box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+    }
+
+    .btn {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);
+    }
+
+    .btn-success {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        color: white;
+    }
+
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(17, 153, 142, 0.3);
+    }
+
+    .btn-warning {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+    }
+
+    .btn-warning:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(240, 147, 251, 0.3);
+    }
+
+    .btn-danger {
+        background: linear-gradient(135deg, #fc466b 0%, #3f5efb 100%);
+        color: white;
+    }
+
+    .btn-danger:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(252, 70, 107, 0.3);
+    }
+
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background: #5a6268;
+        transform: translateY(-2px);
+    }
+
+    .data-section {
+        background: white;
+        border-radius: 15px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .data-section h2 {
+        color: #2d3748;
+        padding: 25px 25px 0;
+        font-size: 1.5rem;
+    }
+
+    .search-bar {
+        padding: 20px 25px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .search-bar input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    .search-bar input:focus {
+        outline: none;
+        border-color: #4facfe;
+    }
+
+    .students-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .students-table th {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 12px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .students-table th:first-child {
+        border-top-left-radius: 0;
+    }
+
+    .students-table th:last-child {
+        border-top-right-radius: 0;
+    }
+
+    .students-table td {
+        padding: 15px 12px;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 14px;
+    }
+
+    .students-table tr:hover {
+        background: #f7fafc;
+    }
+
+    .students-table tr:nth-child(even) {
+        background: #f8fafc;
+    }
+
+    .students-table tr:nth-child(even):hover {
+        background: #edf2f7;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 5px;
+    }
+
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 12px;
+        border-radius: 6px;
+    }
+
+    .alert {
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+
+    .alert-success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .alert-error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .alert-info {
+        background: #d1ecf1;
+        color: #0c5460;
+        border: 1px solid #bee5eb;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        padding: 20px 25px;
+        background: #f8fafc;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #4facfe;
+    }
+
+    .stat-label {
+        color: #6c757d;
+        font-size: 14px;
+        margin-top: 5px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6c757d;
+    }
+
+    .empty-state img {
+        width: 120px;
+        height: 120px;
+        opacity: 0.5;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .main-content {
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+        }
+        
+        .students-table {
+            font-size: 12px;
+        }
+        
+        .students-table th, .students-table td {
+            padding: 10px 8px;
+        }
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Student Management System</h1>
+            <p>Manage student records with ease and efficiency</p>
+        </div>
+
+
+    <div class="main-content">
+        <div class="form-section">
+            <h2 id="formTitle">Add New Student</h2>
+            
+            <div id="alertContainer"></div>
+            
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" name="studentId" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" min="16" max="100" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="program">Program</label>
+                    <select id="program" name="program" required>
+                        <option value="">Select Program</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Business Administration">Business Administration</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Medicine">Medicine</option>
+                        <option value="Law">Law</option>
+                        <option value="Performing Arts">Performing Arts</option>
+                        <option value="Physical Science">Physical Sciences</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact">Contact Number</label>
+                    <input type="tel" id="contact" name="contact" required>
+                </div>
+                
+                <div style="margin-top: 25px;">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        Add Student
+                    </button>
+                    <button type="button" class="btn btn-secondary hidden" id="cancelBtn">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="data-section">
+            <h2>Student Records</h2>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="🔍 Search students by name, ID, email, or program...">
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalStudents">0</div>
+                    <div class="stat-label">Total Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalPrograms">0</div>
+                    <div class="stat-label">Programs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgAge">0</div>
+                    <div class="stat-label">Average Age</div>
+                </div>
+            </div>
+            
+            <div id="studentsContainer">
+                <div class="empty-state">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">📚</div>
+                    <h3>No Students Found</h3>
+                    <p>Add your first student to get started</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Database Layer - In-Memory Storage (simulates database)
+    class StudentDatabase {
+        constructor() {
+            this.students = this.loadFromStorage();
+            this.currentId = this.getNextId();
+        }
+
+        loadFromStorage() {
+            try {
+                const data = JSON.parse(localStorage.getItem('students') || '[]');
+                return data;
+            } catch {
+                return [];
+            }
+        }
+
+        saveToStorage() {
+            // Using in-memory storage instead of localStorage for Claude artifacts
+            // In a real application, this would persist to localStorage or a server
+            console.log('Saving students to memory:', this.students);
+        }
+
+        getNextId() {
+            if (this.students.length === 0) return 1;
+            return Math.max(...this.students.map(s => parseInt(s.id) || 0)) + 1;
+        }
+
+        create(student) {
+            // Validate unique constraints
+            if (this.students.some(s => s.studentId === student.studentId)) {
+                throw new Error('Student ID already exists');
+            }
+            if (this.students.some(s => s.email === student.email)) {
+                throw new Error('Email already exists');
+            }
+            if (this.students.some(s => s.contact === student.contact)) {
+                throw new Error('Contact number already exists');
+            }
+
+            const newStudent = {
+                id: this.currentId++,
+                ...student,
+                createdAt: new Date().toISOString()
+            };
+
+            this.students.push(newStudent);
+            this.saveToStorage();
+            return newStudent;
+        }
+
+        findAll() {
+            return this.students.slice();
+        }
+
+        findById(id) {
+            return this.students.find(s => s.id === parseInt(id));
+        }
+
+        update(id, updatedData) {
+            const index = this.students.findIndex(s => s.id === parseInt(id));
+            if (index === -1) {
+                throw new Error('Student not found');
+            }
+
+            const student = this.students[index];
+            
+            // Check unique constraints for other students
+            if (updatedData.studentId && updatedData.studentId !== student.studentId) {
+                if (this.students.some(s => s.id !== parseInt(id) && s.studentId === updatedData.studentId)) {
+                    throw new Error('Student ID already exists');
+                }
+            }
+            if (updatedData.email && updatedData.email !== student.email) {
+                if (this.students.some(s => s.id !== parseInt(id) && s.email === updatedData.email)) {
+                    throw new Error('Email already exists');
+                }
+            }
+            if (updatedData.contact && updatedData.contact !== student.contact) {
+                if (this.students.some(s => s.id !== parseInt(id) && s.contact === updatedData.contact)) {
+                    throw new Error('Contact number already exists');
+                }
+            }
+
+            this.students[index] = {
+                ...student,
+                ...updatedData,
+                updatedAt: new Date().toISOString()
+            };
+
+            this.saveToStorage();
+            return this.students[index];
+        }
+
+        delete(id) {
+            const index = this.students.findIndex(s => s.id === parseInt(id));
+            if (index === -1) {
+                throw new Error('Student not found');
+            }
+
+            const deleted = this.students.splice(index, 1)[0];
+            this.saveToStorage();
+            return deleted;
+        }
+    }
+
+    // Backend Processing Layer
+    class StudentService {
+        constructor() {
+            this.db = new StudentDatabase();
+        }
+
+        async createStudent(studentData) {
+            try {
+                const student = await this.db.create(studentData);
+                return { success: true, data: student };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        async getAllStudents() {
+            try {
+                const students = await this.db.findAll();
+                return { success: true, data: students };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        async getStudent(id) {
+            try {
+                const student = await this.db.findById(id);
+                if (!student) {
+                    return { success: false, error: 'Student not found' };
+                }
+                return { success: true, data: student };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        async updateStudent(id, studentData) {
+            try {
+                const student = await this.db.update(id, studentData);
+                return { success: true, data: student };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        async deleteStudent(id) {
+            try {
+                const student = await this.db.delete(id);
+                return { success: true, data: student };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        async searchStudents(query) {
+            try {
+                const students = await this.db.findAll();
+                const filtered = students.filter(student => 
+                    student.name.toLowerCase().includes(query.toLowerCase()) ||
+                    student.studentId.toLowerCase().includes(query.toLowerCase()) ||
+                    student.email.toLowerCase().includes(query.toLowerCase()) ||
+                    student.program.toLowerCase().includes(query.toLowerCase())
+                );
+                return { success: true, data: filtered };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        getStatistics() {
+            const students = this.db.findAll();
+            const programs = new Set(students.map(s => s.program)).size;
+            const avgAge = students.length > 0 
+                ? Math.round(students.reduce((sum, s) => sum + parseInt(s.age), 0) / students.length)
+                : 0;
+            
+            return {
+                total: students.length,
+                programs: programs,
+                averageAge: avgAge
+            };
+        }
+    }
+
+    // User Interface Layer
+    class StudentUI {
+        constructor() {
+            this.service = new StudentService();
+            this.currentEditId = null;
+            this.filteredStudents = [];
+            
+            this.initializeEventListeners();
+            this.refreshStudentList();
+            this.updateStatistics();
+        }
+
+        initializeEventListeners() {
+            // Form submission
+            document.getElementById('studentForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                this.handleFormSubmit();
+            });
+
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                this.handleSearch(e.target.value);
+            });
+
+            // Cancel button
+            document.getElementById('cancelBtn').addEventListener('click', () => {
+                this.resetForm();
+            });
+        }
+
+        async handleFormSubmit() {
+            const formData = new FormData(document.getElementById('studentForm'));
+            const studentData = {
+                studentId: formData.get('studentId').trim(),
+                name: formData.get('name').trim(),
+                age: formData.get('age'),
+                program: formData.get('program'),
+                email: formData.get('email').trim(),
+                contact: formData.get('contact').trim()
+            };
+
+            let result;
+            if (this.currentEditId) {
+                result = await this.service.updateStudent(this.currentEditId, studentData);
+            } else {
+                result = await this.service.createStudent(studentData);
+            }
+
+            if (result.success) {
+                this.showAlert('success', 
+                    this.currentEditId ? 'Student updated successfully!' : 'Student added successfully!');
+                this.resetForm();
+                this.refreshStudentList();
+                this.updateStatistics();
+            } else {
+                this.showAlert('error', result.error);
+            }
+        }
+
+        async refreshStudentList() {
+            const result = await this.service.getAllStudents();
+            if (result.success) {
+                this.filteredStudents = result.data;
+                this.renderStudentTable(this.filteredStudents);
+            } else {
+                this.showAlert('error', 'Failed to load students');
+            }
+        }
+
+        async handleSearch(query) {
+            if (!query.trim()) {
+                this.refreshStudentList();
+                return;
+            }
+
+            const result = await this.service.searchStudents(query);
+            if (result.success) {
+                this.filteredStudents = result.data;
+                this.renderStudentTable(this.filteredStudents);
+            }
+        }
+
+        renderStudentTable(students) {
+            const container = document.getElementById('studentsContainer');
+            
+            if (students.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">📚</div>
+                        <h3>No Students Found</h3>
+                        <p>Add your first student to get started</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const tableHTML = `
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Program</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${students.map(student => `
+                            <tr>
+                                <td><strong>${student.studentId}</strong></td>
+                                <td>${student.name}</td>
+                                <td>${student.age}</td>
+                                <td><span style="background: #e3f2fd; color: #1565c0; padding: 4px 8px; border-radius: 4px; font-size: 12px;">${student.program}</span></td>
+                                <td>${student.email}</td>
+                                <td>${student.contact}</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-success btn-sm" onclick="ui.viewStudent(${student.id})">
+                                            👁 View
+                                        </button>
+                                        <button class="btn btn-warning btn-sm" onclick="ui.editStudent(${student.id})">
+                                            ✏ Edit
+                                        </button>
+                                        <button class="btn btn-danger btn-sm" onclick="ui.deleteStudent(${student.id})">
+                                            🗑 Delete
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            
+            container.innerHTML = tableHTML;
+        }
+
+        async viewStudent(id) {
+            const result = await this.service.getStudent(id);
+            if (result.success) {
+                const student = result.data;
+                const details = `
+                    Student ID: ${student.studentId}
+                    Name: ${student.name}
+                    Age: ${student.age}
+                    Program: ${student.program}
+                    Email: ${student.email}
+                    Contact: ${student.contact}
+                    Created: ${new Date(student.createdAt).toLocaleDateString()}
+                    ${student.updatedAt ? `\nUpdated: ${new Date(student.updatedAt).toLocaleDateString()}` : ''}
+                `;
+                alert(details);
+            }
+        }
+
+        async editStudent(id) {
+            const result = await this.service.getStudent(id);
+            if (result.success) {
+                const student = result.data;
+                
+                // Fill form with student data
+                document.getElementById('studentId').value = student.studentId;
+                document.getElementById('name').value = student.name;
+                document.getElementById('age').value = student.age;
+                document.getElementById('program').value = student.program;
+                document.getElementById('email').value = student.email;
+                document.getElementById('contact').value = student.contact;
+                
+                // Update form UI
+                document.getElementById('formTitle').textContent = 'Edit Student';
+                document.getElementById('submitBtn').textContent = 'Update Student';
+                document.getElementById('submitBtn').className = 'btn btn-success';
+                document.getElementById('cancelBtn').classList.remove('hidden');
+                
+                this.currentEditId = id;
+                
+                // Scroll to form
+                document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        async deleteStudent(id) {
+            const result = await this.service.getStudent(id);
+            if (result.success) {
+                const student = result.data;
+                if (confirm(`Are you sure you want to delete ${student.name} (${student.studentId})?`)) {
+                    const deleteResult = await this.service.deleteStudent(id);
+                    if (deleteResult.success) {
+                        this.showAlert('success', 'Student deleted successfully!');
+                        this.refreshStudentList();
+                        this.updateStatistics();
+                    } else {
+                        this.showAlert('error', deleteResult.error);
+                    }
+                }
+            }
+        }
+
+        resetForm() {
+            document.getElementById('studentForm').reset();
+            document.getElementById('formTitle').textContent = 'Add New Student';
+            document.getElementById('submitBtn').textContent = 'Add Student';
+            document.getElementById('submitBtn').className = 'btn btn-primary';
+            document.getElementById('cancelBtn').classList.add('hidden');
+            this.currentEditId = null;
+            this.clearAlerts();
+        }
+
+        updateStatistics() {
+            const stats = this.service.getStatistics();
+            document.getElementById('totalStudents').textContent = stats.total;
+            document.getElementById('totalPrograms').textContent = stats.programs;
+            document.getElementById('avgAge').textContent = stats.averageAge;
+        }
+
+        showAlert(type, message) {
+            const container = document.getElementById('alertContainer');
+            const alertClass = type === 'success' ? 'alert-success' : 
+                             type === 'error' ? 'alert-error' : 'alert-info';
+            
+            container.innerHTML = `
+                <div class="alert ${alertClass}">
+                    ${message}
+                </div>
+            `;
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                this.clearAlerts();
+            }, 5000);
+        }
+
+        clearAlerts() {
+            document.getElementById('alertContainer').innerHTML = '';
+        }
+    }
+
+    // Initialize the application
+    let ui;
+    document.addEventListener('DOMContentLoaded', () => {
+        ui = new StudentUI();
+    });
+</script>
+
+
+</body>
+</html>
